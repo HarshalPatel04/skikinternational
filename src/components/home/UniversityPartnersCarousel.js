@@ -5,6 +5,107 @@ import { useMemo } from "react";
 import { GraduationCap, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+// Official university website domains
+const universityDomains = {
+    // CANADA
+    "Ontario Tech University": "ontariotechu.ca",
+    "University of Waterloo": "uwaterloo.ca",
+    "University of Guelph": "uoguelph.ca",
+    "Northern Alberta Institute of Technology": "nait.ca",
+    "Concordia University of Edmonton": "concordia.ab.ca",
+    "Durham College": "durhamcollege.ca",
+    "Fanshawe College": "fanshawec.ca",
+    "Conestoga College": "conestogac.on.ca",
+    "Sheridan College": "sheridancollege.ca",
+    "Saskatchewan Polytechnic": "saskpolytech.ca",
+    "Trinity Western University": "twu.ca",
+    "Cape Breton University": "cbu.ca",
+    "Thompson Rivers University": "tru.ca",
+    "University of Winnipeg": "uwinnipeg.ca",
+    "Lakehead University": "lakeheadu.ca",
+    "Seneca Polytechnic": "senecapolytechnic.ca",
+
+    // USA
+    "Northeastern University": "northeastern.edu",
+    "University of California": "universityofcalifornia.edu",
+    "New Jersey Institute of Technology": "njit.edu",
+    "Arizona State University": "asu.edu",
+    "Florida Institute of Technology": "fit.edu",
+    "Kent State University": "kent.edu",
+    "New York Institute of Technology": "nyit.edu",
+    "University of Cincinnati": "uc.edu",
+    "San Francisco State University": "sfsu.edu",
+    "University of North Alabama": "una.edu",
+    "University of Western States": "uws.edu",
+    "Missouri Southern State University": "mssu.edu",
+    "University of North Texas": "unt.edu",
+
+    // UNITED KINGDOM
+    "University of Leeds": "leeds.ac.uk",
+    "Newcastle University": "ncl.ac.uk",
+    "University of Leicester": "le.ac.uk",
+    "University of Worcester": "worcester.ac.uk",
+    "University of Winchester": "winchester.ac.uk",
+    "Leeds Trinity University": "leedstrinity.ac.uk",
+    "University of West London": "uwl.ac.uk",
+    "University of Law": "law.ac.uk",
+    "University of the West of Scotland": "uws.ac.uk",
+    "Anglia Ruskin University": "aru.ac.uk",
+    "London Metropolitan University": "londonmet.ac.uk",
+    "Leeds Beckett University": "leedsbeckett.ac.uk",
+    "De Montfort University": "dmu.ac.uk",
+    "University of Hull": "hull.ac.uk",
+    "University of East Anglia": "uea.ac.uk",
+
+    // AUSTRALIA
+    "Adelaide University": "adelaide.edu.au",
+    "Australian National University": "anu.edu.au",
+    "Monash University": "monash.edu",
+    "University of New South Wales": "unsw.edu.au",
+    "University of Queensland": "uq.edu.au",
+    "University of Sydney": "sydney.edu.au",
+    "University of Western Australia": "uwa.edu.au",
+    "University of Technology Sydney": "uts.edu.au",
+    "The University of Newcastle": "newcastle.edu.au",
+    "Deakin University": "deakin.edu.au",
+    "Swinburne University of Technology": "swinburne.edu.au",
+    "Queensland University of Technology": "qut.edu.au",
+    "Macquarie University": "mq.edu.au",
+    "Victoria University": "vu.edu.au",
+    "University of the Sunshine": "usc.edu.au",
+
+    // NEW ZEALAND
+    "Auckland University of Technology": "aut.ac.nz",
+    "University of Auckland": "auckland.ac.nz",
+    "University of Canterbury": "canterbury.ac.nz",
+    "Massey University": "massey.ac.nz",
+    "Southern Institute of Technology": "sit.ac.nz",
+    "Whitireia New Zealand": "whitireiaweltec.ac.nz",
+    "Auckland Institute of Studies": "ais.ac.nz",
+    "Unitec Institute of Technology": "unitec.ac.nz",
+    "Lincoln University": "lincoln.ac.nz",
+
+    // DUBAI / UAE
+    "University of Birmingham - Dubai": "birmingham.ac.uk",
+    "Abu Dhabi University": "adu.ac.ae",
+    "American University in Dubai": "aud.edu",
+    "Brookstone Institute of Global Studies": "brookstone.edu",
+    "The British University in Dubai": "buid.ac.ae",
+    "Royal Roads University": "royalroads.ca",
+
+    // EUROPE
+    "Dublin City University": "dcu.ie",
+    "Munster Technological University": "mtu.ie",
+    "Paris School of Business": "psbedu.paris",
+    "Halmstad University": "hh.se",
+    "Kristianstad University": "hkr.se",
+    "University of Groningen": "rug.nl",
+    "Aalto University": "aalto.fi",
+    "Tampere University": "tuni.fi",
+    "Schiller International University": "schiller.edu",
+    "Swiss Business School": "sbs.edu",
+};
+
 export default function UniversityPartnersCarousel({
     universities = [],
     country = "",
@@ -61,46 +162,72 @@ export default function UniversityPartnersCarousel({
                         <div
                             key={rowIndex}
                             className={`university-track ${rowIndex === 0
-                                    ? "university-track-left"
-                                    : "university-track-right"
+                                ? "university-track-left"
+                                : "university-track-right"
                                 }`}
                         >
-                            {repeated.map((university, index) => (
-                                <Link
-                                    key={`${university}-${index}`}
-                                    href={`/contact?destination=${country}&university=${encodeURIComponent(university)}`}
-                                    className="university-partner-card group"
-                                >
-                                    <div className="flex h-full items-center gap-5 bg-white rounded-2xl p-6">
+                            {repeated.map((university, index) => {
+                                const domain = universityDomains[university];
 
-                                        {/* ICON */}
-                                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#86C33C]/10 text-brand-blue transition duration-300 group-hover:bg-[#86C33C] group-hover:text-navy">
-                                            <GraduationCap size={28} />
+                                const logoUrl = domain
+                                    ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
+                                    : null;
+
+                                return (
+                                    <Link
+                                        key={`${university}-${index}`}
+                                        href={`/contact?destination=${country}&university=${encodeURIComponent(university)}`}
+                                        className="university-partner-card group"
+                                    >
+                                        <div className="flex h-full items-center gap-5 bg-white rounded-2xl p-6">
+
+                                            {/* UNIVERSITY LOGO */}
+                                            <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-2 transition duration-300 group-hover:border-[#86C33C]">
+                                                {logoUrl ? (
+                                                    <img
+                                                        src={logoUrl}
+                                                        alt={`${university} logo`}
+                                                        className="h-full w-full object-contain"
+                                                        loading="lazy"
+                                                        onError={(e) => {
+                                                            e.currentTarget.style.display = "none";
+                                                            e.currentTarget.nextElementSibling.style.display = "flex";
+                                                        }}
+                                                    />
+                                                ) : null}
+
+                                                <div
+                                                    className="h-full w-full items-center justify-center text-brand-blue"
+                                                    style={{ display: logoUrl ? "none" : "flex" }}
+                                                >
+                                                    <GraduationCap size={28} />
+                                                </div>
+                                            </div>
+
+                                            {/* UNIVERSITY DETAILS */}
+                                            <div className="min-w-0 flex-1">
+                                                <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-blue">
+                                                    UNIVERSITY PARTNER
+                                                </p>
+
+                                                <h3 className="mt-2 line-clamp-2 font-heading text-base font-bold leading-snug text-navy transition-colors group-hover:text-brand-blue sm:text-lg">
+                                                    {university}
+                                                </h3>
+
+                                                <p className="mt-2 text-xs text-muted">
+                                                    {countryName}
+                                                </p>
+                                            </div>
+
+                                            {/* ARROW */}
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-navy transition duration-300 group-hover:border-[#86C33C] group-hover:bg-[#86C33C]">
+                                                <ArrowUpRight size={17} />
+                                            </div>
+
                                         </div>
-
-                                        {/* UNIVERSITY DETAILS */}
-                                        <div className="min-w-0 flex-1">
-                                            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-blue">
-                                                UNIVERSITY PARTNER
-                                            </p>
-
-                                            <h3 className="mt-2 line-clamp-2 font-heading text-base font-bold leading-snug text-navy transition-colors group-hover:text-brand-blue sm:text-lg">
-                                                {university}
-                                            </h3>
-
-                                            <p className="mt-2 text-xs text-muted">
-                                                {countryName}
-                                            </p>
-                                        </div>
-
-                                        {/* ARROW */}
-                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-navy transition duration-300 group-hover:border-[#86C33C] group-hover:bg-[#86C33C]">
-                                            <ArrowUpRight size={17} />
-                                        </div>
-
-                                    </div>
-                                </Link>
-                            ))}
+                                    </Link>
+                                );
+                            })}
                         </div>
                     );
                 })}

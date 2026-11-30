@@ -415,14 +415,14 @@ export default function AboutPage() {
 
                         {[
                             {
-                                name: "Naresh Khokhar",
+                                name: "Mr. Naresh Khokhar",
                                 designation: "Director",
                                 image: "/images/team/khokhar-naresh.jpeg",
                                 description:
                                     "Leading SKIK International with a commitment to helping students discover global opportunities and build successful futures.",
                             },
                             {
-                                name: "Hardik Baraiya",
+                                name: "Mr. Hardik Baraiya",
                                 designation: "Head of Department",
                                 image: "/images/team/hardik-baraiya.jpeg",
                                 description:

@@ -905,31 +905,57 @@ body.page-transitioning #site-content {
 
 .journey-sparkle {
     border-radius: 50%;
-    background: #79b83d;
+    background: #ffd76a;
+    opacity: 0;
     box-shadow:
-        0 0 5px #79b83d,
-        0 0 12px rgba(121, 184, 61, 0.8);
-    transform: translate(-50%, -50%);
-    animation: sparkleFade 1s ease-out forwards;
+        0 0 3px 1px rgba(255, 220, 130, 1),
+        0 0 7px 2px rgba(255, 184, 50, 0.8);
+    animation: goldenSparkle 1.5s ease-out forwards;
+    will-change: transform, opacity;
 }
 
-@keyframes sparkleFade {
+.journey-sparkle::before,
+.journey-sparkle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: #fff4ce;
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+}
+
+.journey-sparkle::before {
+    width: 1px;
+    height: 180%;
+}
+
+.journey-sparkle::after {
+    width: 180%;
+    height: 1px;
+}
+
+@keyframes goldenSparkle {
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.3);
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
     }
 
     25% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1.4);
+        transform: translate(-50%, -50%) scale(1.2) rotate(45deg);
+    }
+
+    65% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.8) rotate(90deg);
     }
 
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0);
+        transform: translate(-50%, -50%) scale(0.1) rotate(135deg);
     }
 }
-
 
 .university-chain {
     animation: universityChainEnter 0.75s

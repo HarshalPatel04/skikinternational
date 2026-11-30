@@ -135,7 +135,7 @@ const countries = {
         headline: ["Dream beyond", "the ordinary."],
         description:
             "Explore study opportunities in the United States with personalised guidance for choosing your next step, preparing documents, and understanding the application journey.",
-        image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=2400&q=90",
+        image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85",
         imageAlt: "New York City skyline at dusk",
         location: "NORTH AMERICA",
         highlights: [
@@ -171,7 +171,7 @@ const countries = {
         headline: ["A new place.", "A bigger future."],
         description:
             "Discover education opportunities in Canada with practical guidance on course selection, application preparation, and understanding the student visa process.",
-        image: "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=2400&q=90",
+        image: "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=900&q=85",
         imageAlt: "Toronto skyline with the CN Tower",
         location: "NORTH AMERICA",
         highlights: [
@@ -207,7 +207,7 @@ const countries = {
         headline: ["Think bigger.", "Go further."],
         description:
             "Explore UK education pathways with guidance on university options, application preparation, English-language requirements, and the student visa journey.",
-        image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=2400&q=90",
+        image: "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=85",
         imageAlt: "London cityscape featuring the River Thames",
         location: "EUROPE",
         highlights: [
@@ -243,7 +243,7 @@ const countries = {
         headline: ["Your ambition.", "A world of options."],
         description:
             "Plan your Australian education journey with support understanding courses, institutions, application documents, and relevant student visa requirements.",
-        image: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=2400&q=90",
+        image: "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=900&q=85",
         imageAlt: "Sydney Harbour and the Sydney Opera House",
         location: "OCEANIA",
         highlights: [
@@ -280,7 +280,7 @@ const countries = {
         description:
             "Explore education opportunities in Dubai, understand available courses and institutions, and learn about the relevant admission and UAE student residence requirements.",
         image:
-            "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2400&q=90",
+            "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85",
         imageAlt: "Dubai skyline with modern skyscrapers",
         location: "UNITED ARAB EMIRATES",
 

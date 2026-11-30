@@ -60,7 +60,7 @@ const destinations = [
         description:
             "Explore universities, diverse courses, and international opportunities.",
         image:
-            "https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85",
         position: "center",
     },
     {
@@ -69,7 +69,7 @@ const destinations = [
         description:
             "Discover education opportunities and a welcoming multicultural environment.",
         image:
-            "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=900&q=85",
         position: "center",
     },
     {
@@ -78,7 +78,7 @@ const destinations = [
         description:
             "Explore established universities and a wide range of academic programs.",
         image:
-            "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=85",
         position: "center",
     },
     {
@@ -87,7 +87,7 @@ const destinations = [
         description:
             "Discover opportunities in Australia's vibrant cities and communities.",
         image:
-            "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85",
+            "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=900&q=85",
         position: "center",
     },
     {

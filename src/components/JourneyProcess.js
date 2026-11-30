@@ -124,18 +124,33 @@ export default function JourneyProcess() {
                     angle,
                 });
 
-                // Create sparkle particles behind the plane
+                // Create a dense golden sparkle trail behind the plane
                 if (progress > 0 && progress < 1) {
-                    const id = ++sparkleId.current;
+                    const radians = (angle * Math.PI) / 180;
+
+                    const newSparkles = Array.from({ length: 5 }, (_, i) => {
+                        const spread = 12 + Math.random() *46;
+                        const side = (Math.random() - 0.5) * 46;
+
+                        return {
+                            id: ++sparkleId.current,
+                            x:
+                                pointAt.x -
+                                Math.cos(radians) * (34 + spread) -
+                                Math.sin(radians) * side,
+                            y:
+                                pointAt.y -
+                                Math.sin(radians) * (46 + spread) +
+                                Math.cos(radians) * side,
+                            size: Math.random() * 3 + 1.5,
+                            delay: Math.random() * 0.15,
+                            duration: 0.8 + Math.random() * 1,
+                        };
+                    });
 
                     setSparkles((previous) => [
-                        ...previous.slice(-18),
-                        {
-                            id,
-                            x: pointAt.x - Math.cos((angle * Math.PI) / 180) * 35,
-                            y: pointAt.y - Math.sin((angle * Math.PI) / 180) * 35,
-                            size: 3 + Math.random() * 5,
-                        },
+                        ...previous.slice(-180),
+                        ...newSparkles,
                     ]);
                 }
 
@@ -259,7 +274,7 @@ export default function JourneyProcess() {
 
                 </div>
 
-                {/* SPARKLE TRAIL */}
+                {/* GOLDEN SPARKLE TRAIL */}
                 <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
                     {sparkles.map((sparkle) => (
                         <span
@@ -270,6 +285,8 @@ export default function JourneyProcess() {
                                 top: `${(sparkle.y / 760) * 100}%`,
                                 width: `${sparkle.size}px`,
                                 height: `${sparkle.size}px`,
+                                animationDelay: `${sparkle.delay || 0}s`,
+                                animationDuration: `${sparkle.duration || 1.5}s`,
                             }}
                         />
                     ))}

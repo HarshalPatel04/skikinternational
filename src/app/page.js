@@ -31,44 +31,44 @@ const destinations = [
     name: "United States",
     detail: "Discover global opportunities",
     image:
-      "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85",
     code: "usa",
   },
   {
     name: "Canada",
     detail: "Education and new beginnings",
     image:
-      "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=900&q=85",
     code: "ca",
   },
   {
     name: "Australia",
     detail: "Study, explore, and grow",
     image:
-      "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=900&q=85",
     code: "au",
   },
   {
     name: "United Kingdom",
     detail: "World-renowned universities",
     image:
-      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=85",
     code: "uk",
   },
   {
     name: "New Zealand",
     detail: "Quality education and beautiful surroundings",
     image:
-      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=900&q=85",
     code: "nz",
   },
   {
     name: "Europe",
     detail: "Explore diverse study destinations",
     image:
-      "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85",
     code: "europe",
-  },
+},
 ];
 
 const services = [

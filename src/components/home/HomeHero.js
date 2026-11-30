@@ -3,7 +3,14 @@
 
 import { useEffect, useState } from "react";
 
-const words = ["SKIK", "YOUR DREAMS", "YOUR FUTURE"];
+const words = [
+    "SKIK",
+    "YOUR DREAMS",
+    "YOUR NEXT CHAPTER",
+    "YOUR AMBITIONS",
+    "YOUR SUCCESS",
+    "YOUR FUTURE",
+];
 
 export default function HomeHero() {
     const [phase, setPhase] = useState(0);
@@ -15,11 +22,23 @@ export default function HomeHero() {
             setTimeout(() => {
                 setPhase(2);
                 setActiveIndex(1);
-            }, 2600),
+            }, 2400),
             setTimeout(() => {
                 setPhase(3);
                 setActiveIndex(2);
-            }, 4000),
+            }, 3600),
+            setTimeout(() => {
+                setPhase(4);
+                setActiveIndex(3);
+            }, 4800),
+            setTimeout(() => {
+                setPhase(5);
+                setActiveIndex(4);
+            }, 6000),
+            setTimeout(() => {
+                setPhase(6);
+                setActiveIndex(5);
+            }, 7200),
         ];
 
         return () => timers.forEach(clearTimeout);
@@ -64,7 +83,7 @@ export default function HomeHero() {
                             }`}
                         style={{
                             width: phase >= 2
-                                ? "min(8.5em, 90vw)"
+                                ? "min(9.5em, 90vw)"
                                 : "3.8em",
                         }}
                     >
@@ -77,7 +96,15 @@ export default function HomeHero() {
                             {words.map((word, index) => (
                                 <span
                                     key={word}
-                                    className={`flex h-[1.15em] w-full shrink-0 items-center justify-center whitespace-nowrap font-mono font-extralight transition-colors duration-1000 sm:justify-start ${phase === 3 && index === 2
+                                    className={`flex h-[1.15em] w-full shrink-0 items-center justify-center whitespace-nowrap font-mono font-extralight transition-colors duration-1000 sm:justify-start ${phase === 2 && index === 1
+                                        ? "text-[#86C33C]"
+                                        : "text-[#3C67A0]"
+                                        }
+                                        ${phase === 4 && index === 3
+                                        ? "text-[#86C33C]"
+                                        : "text-[#3C67A0]"
+                                        }
+                                        ${phase === 6 && index === 5
                                         ? "text-[#86C33C]"
                                         : "text-[#3C67A0]"
                                         }`}

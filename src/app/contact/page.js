@@ -20,10 +20,13 @@ const services = [
 ];
 
 const destinations = [
-    "United Kingdom",
     "United States",
     "Canada",
     "Australia",
+    "United Kingdom",
+    "New Zealand",
+    "Europe",
+    "Dubai",
     "Other Destination",
 ];
 
