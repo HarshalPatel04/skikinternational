@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
     ArrowDown,
@@ -16,8 +15,117 @@ import {
     ShieldCheck,
     Sparkles,
 } from "lucide-react";
+import UniversityPartnersCarousel from "@/components/home/UniversityPartnersCarousel";
+import UniversityCards from "@/components/UniversityCards";
 
 const WHATSAPP = "https://wa.me/918000576969";
+
+const universityLists = {
+    usa: [
+        "Northeastern University",
+        "University of California",
+        "New Jersey Institute of Technology",
+        "Arizona State University",
+        "Florida Institute of Technology",
+        "Kent State University",
+        "New York Institute of Technology",
+        "University of Cincinnati",
+        "San Francisco State University",
+        "University of North Alabama",
+        "University of Western States",
+        "Missouri Southern State University",
+        "University of North Texas",
+    ],
+
+    canada: [
+        "Ontario Tech University",
+        "University of Waterloo",
+        "University of Guelph",
+        "Northern Alberta Institute of Technology",
+        "Concordia University of Edmonton",
+        "Durham College",
+        "Fanshawe College",
+        "Conestoga College",
+        "Sheridan College",
+        "Saskatchewan Polytechnic",
+        "Trinity Western University",
+        "Cape Breton University",
+        "Thompson Rivers University",
+        "University of Winnipeg",
+        "Lakehead University",
+        "Seneca Polytechnic",
+    ],
+
+    uk: [
+        "University of Leeds",
+        "Newcastle University",
+        "University of Leicester",
+        "University of Worcester",
+        "University of Winchester",
+        "Leeds Trinity University",
+        "University of West London",
+        "University of Law",
+        "University of the West of Scotland",
+        "Anglia Ruskin University",
+        "London Metropolitan University",
+        "Leeds Beckett University",
+        "De Montfort University",
+        "University of Hull",
+        "University of East Anglia",
+    ],
+
+    australia: [
+        "Adelaide University",
+        "Australian National University",
+        "Monash University",
+        "University of New South Wales",
+        "University of Queensland",
+        "University of Sydney",
+        "University of Western Australia",
+        "University of Technology Sydney",
+        "The University of Newcastle",
+        "Deakin University",
+        "Swinburne University of Technology",
+        "Queensland University of Technology",
+        "Macquarie University",
+        "Victoria University",
+        "University of the Sunshine",
+    ],
+
+    nz: [
+        "Auckland University of Technology",
+        "University of Auckland",
+        "University of Canterbury",
+        "Massey University",
+        "Southern Institute of Technology",
+        "Whitireia New Zealand",
+        "Auckland Institute of Studies",
+        "Unitec Institute of Technology",
+        "Lincoln University",
+    ],
+
+    dubai: [
+        "University of Birmingham - Dubai",
+        "Abu Dhabi University",
+        "American University in Dubai",
+        "Brookstone Institute of Global Studies",
+        "The British University in Dubai",
+        "Royal Roads University",
+    ],
+
+    europe: [
+        "Dublin City University",
+        "Munster Technological University",
+        "Paris School of Business",
+        "Halmstad University",
+        "Kristianstad University",
+        "University of Groningen",
+        "Aalto University",
+        "Tampere University",
+        "Schiller International University",
+        "Swiss Business School",
+    ],
+};
 
 const countries = {
     usa: {
@@ -54,32 +162,7 @@ const countries = {
                 text: "Get guidance on student visa requirements and the next steps for your circumstances.",
             },
         ],
-        universities: [
-            {
-                name: "Massachusetts Institute of Technology",
-                shortName: "MIT",
-                city: "Cambridge, Massachusetts",
-                description:
-                    "Globally renowned for science, engineering, technology, and innovative research.",
-                website: "https://www.mit.edu/",
-            },
-            {
-                name: "Stanford University",
-                shortName: "Stanford",
-                city: "Stanford, California",
-                description:
-                    "Known for entrepreneurship, engineering, computer science, and interdisciplinary research.",
-                website: "https://www.stanford.edu/",
-            },
-            {
-                name: "Harvard University",
-                shortName: "Harvard",
-                city: "Cambridge, Massachusetts",
-                description:
-                    "A historic university offering a broad range of programs across multiple academic disciplines.",
-                website: "https://www.harvard.edu/",
-            },
-        ],
+        universities: universityLists.usa,
     },
     canada: {
         name: "Canada",
@@ -115,32 +198,7 @@ const countries = {
                 text: "Learn about the applicable study permit and visa application requirements.",
             },
         ],
-        universities: [
-            {
-                name: "University of Toronto",
-                shortName: "U of T",
-                city: "Toronto, Ontario",
-                description:
-                    "A leading research university offering a broad range of undergraduate and graduate programs.",
-                website: "https://www.utoronto.ca/",
-            },
-            {
-                name: "McGill University",
-                shortName: "McGill",
-                city: "Montreal, Quebec",
-                description:
-                    "An internationally recognised university with diverse academic and research opportunities.",
-                website: "https://www.mcgill.ca/",
-            },
-            {
-                name: "University of British Columbia",
-                shortName: "UBC",
-                city: "Vancouver, British Columbia",
-                description:
-                    "Known for research, interdisciplinary learning, and its international academic community.",
-                website: "https://www.ubc.ca/",
-            },
-        ],
+        universities: universityLists.canada,
     },
     uk: {
         name: "United Kingdom",
@@ -176,32 +234,7 @@ const countries = {
                 text: "Get guidance on English-language requirements and the applicable student visa process.",
             },
         ],
-        universities: [
-            {
-                name: "University of Oxford",
-                shortName: "Oxford",
-                city: "Oxford, England",
-                description:
-                    "A historic university known for its academic breadth, research, and tutorial-based teaching.",
-                website: "https://www.ox.ac.uk/",
-            },
-            {
-                name: "University of Cambridge",
-                shortName: "Cambridge",
-                city: "Cambridge, England",
-                description:
-                    "An internationally recognised institution with a wide range of academic and research programs.",
-                website: "https://www.cam.ac.uk/",
-            },
-            {
-                name: "Imperial College London",
-                shortName: "Imperial",
-                city: "London, England",
-                description:
-                    "Specialises in science, engineering, medicine, and business-related education and research.",
-                website: "https://www.imperial.ac.uk/",
-            },
-        ],
+        universities: universityLists.uk,
     },
     australia: {
         name: "Australia",
@@ -237,32 +270,7 @@ const countries = {
                 text: "Understand the relevant student visa requirements and application stages.",
             },
         ],
-        universities: [
-            {
-                name: "The University of Melbourne",
-                shortName: "Melbourne",
-                city: "Melbourne, Victoria",
-                description:
-                    "A major research university offering a wide selection of programs across multiple disciplines.",
-                website: "https://www.unimelb.edu.au/",
-            },
-            {
-                name: "The University of Sydney",
-                shortName: "Sydney",
-                city: "Sydney, New South Wales",
-                description:
-                    "A historic institution known for its broad academic offerings and research community.",
-                website: "https://www.sydney.edu.au/",
-            },
-            {
-                name: "The University of New South Wales",
-                shortName: "UNSW Sydney",
-                city: "Sydney, New South Wales",
-                description:
-                    "Known for its programs in engineering, technology, business, and research.",
-                website: "https://www.unsw.edu.au/",
-            },
-        ],
+        universities: universityLists.australia,
     },
     dubai: {
         name: "Dubai",
@@ -302,33 +310,79 @@ const countries = {
                 text: "Learn about applicable student residence requirements and the next steps for your chosen institution.",
             },
         ],
-
-        universities: [
+        universities: universityLists.nz,
+    },
+    nz: {
+        name: "New Zealand",
+        shortName: "NZ",
+        eyebrow: "DISCOVER YOUR POSSIBILITIES",
+        headline: ["Find your place", "in the world."],
+        description:
+            "Explore study opportunities in New Zealand with personalised guidance for choosing universities, preparing documents, and understanding your application journey.",
+        image: "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=2400&q=90",
+        imageAlt: "Scenic New Zealand landscape",
+        location: "OCEANIA",
+        highlights: [
+            "University and course guidance",
+            "Student visa application support",
+            "Document preparation assistance",
+        ],
+        intro:
+            "Discover a world of learning opportunities in New Zealand, known for its welcoming environment, quality education, and beautiful surroundings.",
+        details: [
             {
-                name: "University of Dubai",
-                shortName: "UD",
-                city: "Dubai, UAE",
-                description:
-                    "Offers programs in business, information technology, law, and related fields.",
-                website: "https://ud.ac.ae/",
+                number: "01",
+                title: "Explore universities",
+                text: "Discover universities and courses that align with your academic background and future ambitions.",
             },
             {
-                name: "American University in Dubai",
-                shortName: "AUD",
-                city: "Dubai, UAE",
-                description:
-                    "An international university offering programs across business, engineering, architecture, communication, and other disciplines.",
-                website: "https://www.aud.edu/",
+                number: "02",
+                title: "Prepare your application",
+                text: "Get guidance with university applications, supporting documents, and admission requirements.",
             },
             {
-                name: "Heriot-Watt University Dubai",
-                shortName: "Heriot-Watt",
-                city: "Dubai, UAE",
-                description:
-                    "A Dubai campus of the UK university, offering programs in business, engineering, computing, and related areas.",
-                website: "https://www.hw.ac.uk/dubai",
+                number: "03",
+                title: "Understand visa steps",
+                text: "Learn about student visa requirements, documentation, and important application stages.",
             },
         ],
+        universities: universityLists.dubai,
+    },
+    europe: {
+        name: "Europe",
+        shortName: "EUROPE",
+        eyebrow: "DISCOVER YOUR POSSIBILITIES",
+        headline: ["Explore beyond", "boundaries."],
+        description:
+            "Explore study opportunities across Europe with personalised guidance for choosing universities, understanding admission requirements, preparing documents, and navigating your application journey.",
+        image: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=2400&q=90",
+        imageAlt: "Beautiful European city architecture",
+        location: "EUROPE",
+        highlights: [
+            "University and course guidance",
+            "Study visa application support",
+            "Country-specific application assistance",
+        ],
+        intro:
+            "Discover diverse academic opportunities across Europe, with internationally recognised universities, multicultural communities, and a wide range of study destinations.",
+        details: [
+            {
+                number: "01",
+                title: "Explore study destinations",
+                text: "Discover European countries, universities, and courses that match your academic and career goals.",
+            },
+            {
+                number: "02",
+                title: "Prepare your application",
+                text: "Understand university admission requirements, application procedures, and supporting documentation.",
+            },
+            {
+                number: "03",
+                title: "Understand visa steps",
+                text: "Get guidance on country-specific student visa requirements and the next steps for your application.",
+            },
+        ],
+        universities: universityLists.europe,
     },
 };
 
@@ -726,93 +780,20 @@ export default async function CountryPage({ params }) {
                     </div>
 
                     {/* UNIVERSITY CARDS */}
-                    <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {(destination.universities || []).map((university, index) => (
-                            <article
-                                key={university.name}
-                                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-[#86C33C]/70 hover:shadow-xl"
-                            >
-                                {/* TOP ACCENT */}
-                                <div className="h-1.5 w-full bg-gradient-to-r from-navy via-brand-blue to-[#86C33C]" />
+                    <UniversityCards
+                        universities={destination.universities}
+                        country={country}
+                        shortName={destination.shortName}
+                    />
 
-                                <div className="flex flex-1 flex-col p-7 sm:p-8">
-
-                                    {/* UNIVERSITY NUMBER AND LOCATION */}
-                                    <div className="flex items-start justify-between gap-4">
-                                        <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-navy font-heading text-xl font-bold text-[#86C33C]">
-                                            {university.shortName
-                                                .split(" ")
-                                                .map((word) => word[0])
-                                                .join("")
-                                                .slice(0, 3)}
-                                        </span>
-
-                                        <span className="rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-slate-600">
-                                            {destination.shortName}
-                                        </span>
-                                    </div>
-
-                                    <p className="mt-7 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-blue">
-                                        <Globe2 size={14} />
-                                        {university.city}
-                                    </p>
-
-                                    <h3 className="mt-3 text-xl font-bold leading-snug text-navy sm:text-2xl">
-                                        {university.name}
-                                    </h3>
-
-                                    <p className="mt-4 flex-1 text-sm leading-7 text-slate-600">
-                                        {university.description}
-                                    </p>
-
-                                    {/* LINKS */}
-                                    <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-5">
-                                        <a
-                                            href={university.website}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 font-semibold text-navy transition hover:text-brand-blue"
-                                        >
-                                            Official website
-                                            <ArrowUpRight size={16} />
-                                        </a>
-
-                                        <Link
-                                            href={`/contact?destination=${country}&university=${encodeURIComponent(university.name)}`}
-                                            className="inline-flex items-center gap-2 font-semibold text-brand-blue transition hover:text-navy"
-                                        >
-                                            Enquire
-                                            <ArrowRight size={16} />
-                                        </Link>
-                                    </div>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-
-                    {/* BOTTOM NOTE */}
-                    <div className="mt-8 flex items-start gap-3 rounded-xl border border-slate-200 bg-surface p-5 sm:p-6">
-                        <GraduationCap
-                            size={22}
-                            className="mt-0.5 shrink-0 text-brand-blue"
-                        />
-
-                        <p className="text-sm leading-7 text-slate-600">
-                            <strong className="text-navy">
-                                Choosing the right university:
-                            </strong>{" "}
-                            Admission requirements, tuition fees, available programs,
-                            and eligibility vary by institution and course. These
-                            universities are examples to explore, not a guarantee of
-                            admission or a recommendation that one institution is
-                            suitable for every student.
-                        </p>
-                    </div>
+                    <UniversityPartnersCarousel
+                        universities={destination.universities}
+                        country={country}
+                        countryName={destination.name}
+                    />
 
                 </div>
             </section>
-
-
 
             {/* =====================================================
                 ALL VISA AND LANGUAGE SERVICES

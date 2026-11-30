@@ -8,7 +8,7 @@ export default function PostsCarousel() {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [currentPage, setCurrentPage] = useState(0);
-    const [visibleCount, setVisibleCount] = useState(4);
+    const [visibleCount, setVisibleCount] = useState(3);
     const [playingVideo, setPlayingVideo] = useState(null);
 
     useEffect(() => {
@@ -18,7 +18,7 @@ export default function PostsCarousel() {
             } else if (window.innerWidth < 1024) {
                 setVisibleCount(2);
             } else {
-                setVisibleCount(4);
+                setVisibleCount(3);
             }
         };
 
@@ -38,7 +38,6 @@ export default function PostsCarousel() {
                 .from("posts")
                 .select("id, media_type, media_url, thumbnail_url, caption, created_at")
                 .eq("is_published", true)
-                .order("display_order", { ascending: true })
                 .order("created_at", { ascending: false });
 
             if (error) {
@@ -177,8 +176,8 @@ export default function PostsCarousel() {
                     key={currentPage}
                     className={
                         useCarousel
-                            ? "skik-carousel-page mx-auto grid w-full max-w-md grid-cols-1 gap-9"
-                            : "skik-carousel-page grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+                            ? "skik-carousel-page mx-auto grid w-full max-w-xs grid-cols-1 gap-9"
+                            : "skik-carousel-page grid grid-cols-1 gap-20 sm:grid-cols-1 lg:grid-cols-3"
                     }
                 >
                     {visiblePosts.map((post) => (

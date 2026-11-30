@@ -8,6 +8,7 @@ import {
     BookOpenCheck,
     FileCheck,
     Plane,
+    MapPin,
 } from "lucide-react";
 
 const processes = [
@@ -67,6 +68,8 @@ export default function JourneyProcess() {
     });
 
     const [activeStep, setActiveStep] = useState(-1);
+    const [sparkles, setSparkles] = useState([]);
+    const sparkleId = useRef(0);
 
     useEffect(() => {
         const section = sectionRef.current;
@@ -121,6 +124,21 @@ export default function JourneyProcess() {
                     angle,
                 });
 
+                // Create sparkle particles behind the plane
+                if (progress > 0 && progress < 1) {
+                    const id = ++sparkleId.current;
+
+                    setSparkles((previous) => [
+                        ...previous.slice(-18),
+                        {
+                            id,
+                            x: pointAt.x - Math.cos((angle * Math.PI) / 180) * 35,
+                            y: pointAt.y - Math.sin((angle * Math.PI) / 180) * 35,
+                            size: 3 + Math.random() * 5,
+                        },
+                    ]);
+                }
+
                 setActiveStep(step);
             });
         };
@@ -161,6 +179,25 @@ export default function JourneyProcess() {
 
                 {/* FLIGHT PATH */}
                 <div className="absolute inset-0 flex items-center">
+
+                    {/* INDIA — JOURNEY START */}
+                    <div className="absolute left-[4.86%] top-[75%] z-10 -translate-x-1/2 -translate-y-1/2">
+                        <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-[3px] border-white bg-white shadow-lg sm:h-14 sm:w-14">
+                            <div className="flex h-full w-full flex-col overflow-hidden rounded-full">
+                                <div className="h-1/3 bg-[#FF9933]" />
+                                <div className="relative flex h-1/3 items-center justify-center bg-white">
+                                    <div className="h-3 w-3 rounded-full border-[1.5px] border-[#000080]">
+                                        <div className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#000080]" />
+                                    </div>
+                                </div>
+                                <div className="h-1/3 bg-[#138808]" />
+                            </div>
+                        </div>
+                        <p className="mt-2 whitespace-nowrap text-xs font-bold text-[#0b4b9b]">
+                            INDIA
+                        </p>
+                    </div>
+
                     <svg
                         viewBox="0 0 1440 760"
                         preserveAspectRatio="none"
@@ -206,6 +243,36 @@ export default function JourneyProcess() {
                             }
                         )}
                     </svg>
+
+                    {/* DESTINATION */}
+                    <div className="absolute left-[95.14%] top-[27.6%] z-10 -translate-x-1/2 -translate-y-1/2">
+                        <div className="flex flex-col items-center">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-[#0b4b9b] text-white shadow-lg sm:h-14 sm:w-14">
+                                <MapPin size={27} fill="#79b83d" strokeWidth={2.2} />
+                            </div>
+
+                            <p className="mt-2 whitespace-nowrap rounded-full bg-[#79b83d] px-4 py-1.5 text-xs font-bold text-[#0b4b9b] shadow-md sm:text-sm">
+                                Your Destination
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                {/* SPARKLE TRAIL */}
+                <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+                    {sparkles.map((sparkle) => (
+                        <span
+                            key={sparkle.id}
+                            className="journey-sparkle absolute"
+                            style={{
+                                left: `${(sparkle.x / 1440) * 100}%`,
+                                top: `${(sparkle.y / 760) * 100}%`,
+                                width: `${sparkle.size}px`,
+                                height: `${sparkle.size}px`,
+                            }}
+                        />
+                    ))}
                 </div>
 
                 {/* MOVING PLANE */}
@@ -274,8 +341,8 @@ export default function JourneyProcess() {
                         <div
                             key={process.number}
                             className={`h-1.5 rounded-full transition-all duration-500 ${activeStep === index
-                                    ? "w-10 bg-[#0b4b9b]"
-                                    : "w-5 bg-[#dce6f4]"
+                                ? "w-10 bg-[#0b4b9b]"
+                                : "w-5 bg-[#dce6f4]"
                                 }`}
                         />
                     ))}

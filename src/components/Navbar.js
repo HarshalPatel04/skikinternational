@@ -11,15 +11,6 @@ import {
     Phone,
 } from "lucide-react";
 
-const destinations = [
-    { name: "United Kingdom", code: "UK" },
-    { name: "United States", code: "USA" },
-    { name: "Canada", code: "CA" },
-    { name: "Australia", code: "AU" },
-    { name: "Europe", code: "EU" },
-    { name: "Dubai", code: "AE" },
-];
-
 export default function Navbar() {
     const [open, setOpen] = useState(false);
     const [countriesOpen, setCountriesOpen] = useState(false);
@@ -86,10 +77,12 @@ export default function Navbar() {
                         >
                             <div className="rounded-xl border border-border bg-green-50 p-2 shadow-xl">
                                 {[
-                                    { name: "United Kingdom", slug: "uk" },
                                     { name: "United States", slug: "usa" },
                                     { name: "Canada", slug: "canada" },
                                     { name: "Australia", slug: "australia" },
+                                    { name: "United Kingdom", slug: "uk" },
+                                    { name: "New Zealand", slug: "nz" },
+                                    { name: "Europe", slug: "europe" },
                                     { name: "Dubai", slug: "dubai" },
                                 ].map((destination) => (
                                     <Link

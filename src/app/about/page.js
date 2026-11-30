@@ -7,6 +7,7 @@ import {
     ShieldCheck,
     Users,
 } from "lucide-react";
+import Image from "next/image";
 
 const strengths = [
     {
@@ -391,8 +392,9 @@ export default function AboutPage() {
             </section>
 
             {/* TEAM */}
-            <section className="bg-surface px-5 py-20 sm:py-14">
+            <section className="bg-surface px-5 py-20 sm:py-24">
                 <div className="mx-auto max-w-7xl">
+
                     <p className="section-label">Meet our leadership</p>
 
                     <h2 className="mt-5 font-heading text-3xl font-bold text-navy sm:text-4xl">
@@ -404,61 +406,72 @@ export default function AboutPage() {
                         and application processes with personalized support.
                     </p>
 
+                    {/*
+            Add your team photographs inside:
+            public/images/team/
+        */}
 
-                    <div className="mt-10 grid gap-6 md:grid-cols-2">
+                    <div className="mt-12 grid gap-7 md:grid-cols-2">
+
                         {[
                             {
                                 name: "Naresh Khokhar",
-                                role: "Director",
-                                initials: "NK",
-                                number: "01",
+                                designation: "Director",
+                                image: "/images/team/khokhar-naresh.jpeg",
                                 description:
-                                    "Leading Skik International with a commitment to helping people explore global opportunities.",
+                                    "Leading SKIK International with a commitment to helping students discover global opportunities and build successful futures.",
                             },
                             {
                                 name: "Hardik Baraiya",
-                                role: "Head of Department",
-                                initials: "HB",
-                                number: "02",
+                                designation: "Head of Department",
+                                image: "/images/team/hardik-baraiya.jpeg",
                                 description:
-                                    "Coordinating services and supporting clients throughout their international journey.",
+                                    "Coordinating our services and guiding students through every important stage of their international education journey.",
                             },
                         ].map((person) => (
                             <div
                                 key={person.name}
-                                className="group relative overflow-hidden rounded-2xl border border-border bg-navy p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-10"
+                                className="group overflow-hidden w-lg mx-auto rounded-2xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                             >
-                                {/* Decorative background number */}
-                                <span className="pointer-events-none absolute right-7 top-5 font-heading text-6xl font-bold text-slate-100 transition-colors duration-300 group-hover:text-green-300">
-                                    {person.number}
-                                </span>
 
-                                {/* Initials badge */}
-                                <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-green-200 text-lg font-bold tracking-wide text-blue-navy transition-colors duration-300 group-hover:bg-brand-blue">
-                                    {person.initials}
+                                {/* IMAGE */}
+                                <div className="relative h-[360px] overflow-hidden bg-[#eaf0f5] sm:h-[430px]">
+
+                                    <Image
+                                        src={person.image}
+                                        alt={person.name}
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                    />
+
+                                    {/* Image overlay */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
+
+                                    {/* Designation */}
+                                    <span className="absolute bottom-5 left-5 rounded-full border border-white/30 bg-navy/80 px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                                        {person.designation}
+                                    </span>
                                 </div>
 
-                                {/* Person details */}
-                                <div className="relative mt-7">
-                                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
-                                        {person.role}
-                                    </p>
+                                {/* DETAILS */}
+                                <div className="p-7 sm:p-8">
 
-                                    <h3 className="mt-2 font-heading text-2xl font-bold text-[#86C33C] md:text-3xl">
+                                    <h3 className="font-heading text-2xl font-bold text-navy sm:text-3xl">
                                         {person.name}
                                     </h3>
 
-                                    <div className="mt-5 h-1 w-12 rounded-full bg-[#86C33C] transition-all duration-300 group-hover:w-20" />
+                                    <div className="mt-4 h-1 w-12 rounded-full bg-[#86C33C] transition-all duration-300 group-hover:w-20" />
 
-                                    <p className="mt-5 max-w-lg text-base leading-7 text-muted">
+                                    <p className="mt-5 max-w-lg text-sm leading-7 text-muted sm:text-base">
                                         {person.description}
                                     </p>
+
                                 </div>
 
-                                {/* Bottom accent */}
-                                <div className="absolute bottom-0 left-0 h-1 w-0 bg-brand-blue transition-all duration-500 group-hover:w-full" />
                             </div>
                         ))}
+
                     </div>
                 </div>
             </section>

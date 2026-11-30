@@ -808,7 +808,7 @@ body.page-transitioning #site-content {
 .footer-world-image {
     display: block;
     flex: 0 0 auto;
-    width: 100vw;
+    width: 120vw;
     height: 100%;
     object-fit: cover;
     object-position: center bottom;
@@ -833,7 +833,7 @@ body.page-transitioning #site-content {
     position: absolute;
     z-index: 2;
     left: 45%;
-    top: 20%;
+    top: 10%;
 }
 
 .footer-plane-image {
@@ -901,4 +901,127 @@ body.page-transitioning #site-content {
 
 .textgreen {
     color: #79b83d;
+}
+
+.journey-sparkle {
+    border-radius: 50%;
+    background: #79b83d;
+    box-shadow:
+        0 0 5px #79b83d,
+        0 0 12px rgba(121, 184, 61, 0.8);
+    transform: translate(-50%, -50%);
+    animation: sparkleFade 1s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+}
+
+
+.university-chain {
+    animation: universityChainEnter 0.75s
+        cubic-bezier(.22, .75, .25, 1) both;
+}
+
+.university-chain-card {
+    backface-visibility: hidden;
+}
+
+@keyframes universityChainEnter {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes universityFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE CAROUSEL */
+@media (max-width: 639px) {
+    .university-chain {
+        perspective: 900px;
+    }
+
+    .university-chain-card {
+        width: 58% !important;
+        height: 78% !important;
+        top: 11% !important;
+        transform: translateX(-50%) !important;
+        border-radius: 5px;
+    }
+
+    /* Hide outermost cards */
+    .university-chain-card[data-index="0"],
+    .university-chain-card[data-index="4"] {
+        display: none;
+    }
+
+    /* Left card */
+    .university-chain-card[data-index="1"] {
+        left: 18% !important;
+        top: 17% !important;
+        height: 66% !important;
+        z-index: 5 !important;
+        opacity: 0.65 !important;
+    }
+
+    /* Centre card */
+    .university-chain-card[data-index="2"] {
+        left: 50% !important;
+        top: 7% !important;
+        width: 68% !important;
+        height: 86% !important;
+        z-index: 20 !important;
+        opacity: 1 !important;
+        filter: brightness(1) !important;
+    }
+
+    /* Right card */
+    .university-chain-card[data-index="3"] {
+        left: 82% !important;
+        top: 17% !important;
+        height: 66% !important;
+        z-index: 5 !important;
+        opacity: 0.65 !important;
+    }
+
+    /* Hide side card text */
+    .university-chain-card[data-index="1"] .university-card-content,
+    .university-chain-card[data-index="3"] .university-card-content {
+        opacity: 0;
+    }
+
+    /* Centre card text */
+    .university-chain-card[data-center="true"] h3 {
+        font-size: 19px;
+        line-height: 1.3;
+    }
 }

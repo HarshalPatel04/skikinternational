@@ -13,6 +13,7 @@ import {
     Menu,
     X,
     Inbox,
+    MessageSquareQuote,
 } from "lucide-react";
 
 export default function AdminDashboard({ email }) {
@@ -161,6 +162,11 @@ export default function AdminDashboard({ email }) {
             label: "Inquiries",
             icon: Inbox,
             href: "/admin/inquiries",
+        },
+        {
+            label: "Testimonials",
+            icon: MessageSquareQuote,
+            href: "/admin/testimonials",
         },
         {
             label: "Settings",

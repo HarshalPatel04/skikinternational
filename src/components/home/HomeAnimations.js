@@ -81,7 +81,7 @@ export function AnimatedStat({ value }) {
             if (started) return;
             started = true;
 
-            const duration = 1400;
+            const duration = 2600;
             let startTime = null;
 
             const animate = (timestamp) => {

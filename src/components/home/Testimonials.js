@@ -1,42 +1,47 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 
-const testimonials = [
-    {
-        name: "Jinal Goyani",
-        country: "Canada",
-        image: "/images/testimonials/student-1.jpg",
-        feedback:
-            "SKIK International provided excellent guidance throughout my application process. Their team supported me at every step and made my journey much easier."
-    },
-    {
-        name: "Sambhubhai Gujarati",
-        country: "Australia",
-        image: "/images/testimonials/student-2.jpg",
-        feedback:
-            "I am grateful to the SKIK International team for their support and guidance. They helped me understand the entire process and move forward with confidence."
-    },
-    {
-        name: "Meet Aslaliya",
-        country: "UK",
-        image: "/images/testimonials/student-3.jpg",
-        feedback:
-            "The team was helpful, professional and supportive throughout my journey. Thank you for helping me take the next step towards my international education."
-    }
-];
-
 export default function Testimonials() {
+    const [testimonials, setTestimonials] = useState([]);
     const [active, setActive] = useState(0);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        const fetchTestimonials = async () => {
+            try {
+                const response = await fetch("/api/testimonials");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Failed to load testimonials");
+                }
+
+                setTestimonials(data.testimonials || []);
+                setActive(0);
+            } catch (error) {
+                console.error("Testimonials fetch error:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchTestimonials();
+    }, []);
+
+    useEffect(() => {
+        if (testimonials.length <= 1) return;
+
         const interval = setInterval(() => {
             setActive((prev) => (prev + 1) % testimonials.length);
         }, 4000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [testimonials.length]);
+
+    if (loading || testimonials.length === 0) {
+        return null;
+    }
 
     const current = testimonials[active];
 
@@ -51,7 +56,7 @@ export default function Testimonials() {
                     <p>Real experiences. Real journeys. Real success.</p>
                 </div>
 
-                <div key={active} className="testimonial-card">
+                <div key={current.id} className="testimonial-card">
                     <img
                         src={current.image}
                         alt={current.name}
@@ -59,6 +64,7 @@ export default function Testimonials() {
                     />
 
                     <h3>{current.name}</h3>
+
                     <p className="testimonial-university">
                         {current.country}
                     </p>
@@ -71,12 +77,10 @@ export default function Testimonials() {
                 <div className="testimonial-dots">
                     {testimonials.map((item, index) => (
                         <button
-                            key={index}
+                            key={item.id}
                             aria-label={`Show testimonial ${index + 1}`}
                             onClick={() => setActive(index)}
-                            className={
-                                active === index ? "active" : ""
-                            }
+                            className={active === index ? "active" : ""}
                         />
                     ))}
                 </div>
