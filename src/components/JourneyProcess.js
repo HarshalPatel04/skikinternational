@@ -128,19 +128,19 @@ export default function JourneyProcess() {
                 if (progress > 0 && progress < 1) {
                     const radians = (angle * Math.PI) / 180;
 
-                    const newSparkles = Array.from({ length: 5 }, (_, i) => {
-                        const spread = 12 + Math.random() *46;
-                        const side = (Math.random() - 0.5) * 46;
+                    const newSparkles = Array.from({ length: 2 }, (_, i) => {
+                        const spread = 2 + Math.random() - 0.5 * 4;
+                        const side = (Math.random() - 0.5) * 4;
 
                         return {
                             id: ++sparkleId.current,
                             x:
                                 pointAt.x -
-                                Math.cos(radians) * (34 + spread) -
+                                Math.cos(radians) * (4 + spread) -
                                 Math.sin(radians) * side,
                             y:
                                 pointAt.y -
-                                Math.sin(radians) * (46 + spread) +
+                                Math.sin(radians) * (4 + spread) +
                                 Math.cos(radians) * side,
                             size: Math.random() * 3 + 1.5,
                             delay: Math.random() * 0.15,

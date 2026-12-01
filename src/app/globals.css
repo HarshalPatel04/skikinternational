@@ -808,10 +808,11 @@ body.page-transitioning #site-content {
 .footer-world-image {
     display: block;
     flex: 0 0 auto;
-    width: 120vw;
+    width: 100vw;
     height: 100%;
     object-fit: cover;
     object-position: center bottom;
+    opacity: 0.76;
 
     /* Move image upward without moving its container */
     transform: translateY(35px);
@@ -1050,4 +1051,378 @@ body.page-transitioning #site-content {
         font-size: 19px;
         line-height: 1.3;
     }
+}
+
+/* SOCIAL DROP CONTAINER */
+.social-drop-container {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 100;
+    width: 125px;
+    height: 100px;
+}
+
+/* WATER DROP */
+.water-drop {
+    position: absolute;
+    left: 50%;
+    top: -65px;
+    width: 15px;
+    height: 21px;
+    border-radius: 50% 50% 50% 0;
+    background: linear-gradient(135deg, #b8edff, #249bd2);
+    box-shadow: 0 0 12px rgba(65, 190, 255, 0.45);
+    transform: translateX(-50%) rotate(-45deg);
+    opacity: 0;
+    animation: waterDropFall 1.1s ease-in forwards;
+}
+
+/* DROP IMPACT */
+.water-splash {
+    position: absolute;
+    left: 50%;
+    bottom: 35px;
+    width: 12px;
+    height: 12px;
+    border: 3px solid #65cfff;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, 50%) scale(0);
+    animation: waterSplash 0.65s ease-out 0.95s forwards;
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-100px) scale(0.3);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ICON ENTRANCE */
+.whatsapp-icon {
+    animation:
+        socialBounce 0.85s cubic-bezier(.18,.89,.32,1.35) 1.25s forwards,
+        socialFloat 3s ease-in-out 2.2s infinite;
+}
+
+.instagram-icon {
+    animation:
+        socialBounce 0.85s cubic-bezier(.18,.89,.32,1.35) 1.45s forwards,
+        socialFloat 3s ease-in-out 2.4s infinite;
+}
+
+/* DROP FALL */
+@keyframes waterDropFall {
+    0% {
+        opacity: 0;
+        top: -65px;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    75% {
+        top: 48px;
+    }
+
+    85% {
+        top: 34px;
+    }
+
+    100% {
+        opacity: 0;
+        top: 48px;
+    }
+}
+
+/* WATER SPLASH */
+@keyframes waterSplash {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, 50%) scale(0.2);
+    }
+
+    70% {
+        opacity: 0.7;
+        transform: translate(-50%, 50%) scale(5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 50%) scale(7);
+    }
+}
+
+/* ICONS BOUNCE UP */
+@keyframes socialBounce {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.3);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(8px) scale(1.1);
+    }
+
+    82% {
+        transform: translateY(-7px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* SUBTLE IDLE FLOAT */
+@keyframes socialFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.social-icon:hover {
+    transform: translateY(-5px) scale(1.08);
+    transition: transform 250ms ease;
+}
+
+@media (max-width: 640px) {
+    .social-drop-container {
+        right: 16px;
+        bottom: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .water-drop,
+    .water-splash,
+    .social-icon {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* MAIN LAUNCHER */
+.skik-social-launcher {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 150px;
+    height: 65px;
+    z-index: 100;
+}
+
+/* SKIK LOGO */
+.skik-logo-launch {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 58px;
+    height: 58px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: white;
+    padding: 6px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+    animation:
+        skikLogoEntrance 0.9s cubic-bezier(.2, .8, .3, 1.4) both,
+        skikLogoExit 0.4s ease-in 2.1s forwards;
+    pointer-events: none;
+}
+
+.skik-logo-launch img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* SOCIAL ICONS */
+.skik-social-icon {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    overflow: hidden;
+    opacity: 0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.skik-social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.skik-whatsapp {
+    animation:
+        whatsappLaunch 0.85s cubic-bezier(.18, .89, .32, 1.35) 0.95s forwards,
+        socialGather 0.55s ease-in-out 2.5s forwards;
+}
+
+.skik-instagram {
+    animation:
+        instagramLaunch 0.85s cubic-bezier(.18, .89, .32, 1.35) 1.15s forwards,
+        socialGather 0.55s ease-in-out 2.5s forwards;
+}
+
+/* LOGO ENTRANCE */
+@keyframes skikLogoEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.4);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(8px) scale(1.12);
+    }
+
+    82% {
+        transform: translateY(-5px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes skikLogoExit {
+    to {
+        opacity: 0;
+        transform: translateY(12px) scale(0.3);
+        visibility: hidden;
+    }
+}
+
+/* WHATSAPP LAUNCH */
+@keyframes whatsappLaunch {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.2);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translate(-65px, -12px) scale(1.15);
+    }
+
+    82% {
+        transform: translate(-58px, 2px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-62px, 0) scale(1);
+    }
+}
+
+/* INSTAGRAM LAUNCH */
+@keyframes instagramLaunch {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.2);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translate(-67px, -58px) scale(1.15);
+    }
+
+    82% {
+        transform: translate(-60px, -48px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-64px, -53px) scale(1);
+    }
+}
+
+/* HOVER */
+.skik-logo-launch,
+.skik-social-icon {
+    transition: filter 250ms ease, box-shadow 250ms ease;
+}
+
+.skik-logo-launch:hover,
+.skik-social-icon:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 640px) {
+    .skik-social-launcher {
+        right: 16px;
+        bottom: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skik-logo-launch,
+    .skik-social-icon {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes socialGather {
+    from {
+        transform: translate(var(--launch-x), var(--launch-y)) scale(1);
+    }
+
+    to {
+        transform: translate(var(--final-x), 0) scale(1);
+    }
+}
+
+.skik-whatsapp {
+    --launch-x: -62px;
+    --launch-y: 0px;
+    --final-x: -62px;
+}
+
+.skik-instagram {
+    --launch-x: -64px;
+    --launch-y: -53px;
+    --final-x: -7px;
 }
