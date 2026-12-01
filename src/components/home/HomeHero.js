@@ -18,27 +18,27 @@ export default function HomeHero() {
 
     useEffect(() => {
         const timers = [
-            setTimeout(() => setPhase(1), 1200),
+            setTimeout(() => setPhase(1), 1100),
             setTimeout(() => {
                 setPhase(2);
                 setActiveIndex(1);
-            }, 2400),
+            }, 2200),
             setTimeout(() => {
                 setPhase(3);
                 setActiveIndex(2);
-            }, 3600),
+            }, 3300),
             setTimeout(() => {
                 setPhase(4);
                 setActiveIndex(3);
-            }, 4800),
+            }, 4400),
             setTimeout(() => {
                 setPhase(5);
                 setActiveIndex(4);
-            }, 6000),
+            }, 5500),
             setTimeout(() => {
                 setPhase(6);
                 setActiveIndex(5);
-            }, 7200),
+            }, 6600),
         ];
 
         return () => timers.forEach(clearTimeout);
