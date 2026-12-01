@@ -15,6 +15,7 @@ import {
     MapPin,
     MessageSquare,
     Loader2,
+    Trash2,
 } from "lucide-react";
 
 export default function InquiriesPage() {
@@ -25,6 +26,7 @@ export default function InquiriesPage() {
     const [filter, setFilter] = useState("all");
     const [saving, setSaving] = useState({});
     const [notes, setNotes] = useState({});
+    const [deleting, setDeleting] = useState({});
 
     const loadInquiries = useCallback(async () => {
         setLoading(true);
@@ -95,6 +97,48 @@ export default function InquiriesPage() {
             return false;
         } finally {
             setSaving((previous) => ({ ...previous, [id]: false }));
+        }
+    }
+
+
+    async function deleteInquiry(id) {
+        const confirmed = window.confirm(
+            "Are you sure you want to permanently delete this inquiry?"
+        );
+
+        if (!confirmed) return;
+
+        setDeleting((previous) => ({ ...previous, [id]: true }));
+
+        try {
+            const response = await fetch("/api/admin/inquiries", {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ id }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Unable to delete inquiry.");
+            }
+
+            setInquiries((previous) =>
+                previous.filter((item) => item.id !== id)
+            );
+
+            setNotes((previous) => {
+                const updated = { ...previous };
+                delete updated[id];
+                return updated;
+            });
+
+        } catch (err) {
+            alert(err.message || "Unable to delete inquiry.");
+        } finally {
+            setDeleting((previous) => ({ ...previous, [id]: false }));
         }
     }
 
@@ -275,33 +319,13 @@ export default function InquiriesPage() {
                                     }`}
                             >
                                 {/* CARD HEADER */}
-                                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                                    <div>
-                                        <div className="flex flex-wrap items-center gap-3">
-                                            <h2 className="text-lg font-semibold text-[#101d36]">
-                                                {item.full_name}
-                                            </h2>
 
-                                            <span
-                                                className={`rounded-full px-3 py-1 text-xs font-semibold ${item.is_reviewed
-                                                    ? "bg-slate-100 text-slate-600"
-                                                    : "bg-emerald-100 text-emerald-800"
-                                                    }`}
-                                            >
-                                                {item.is_reviewed ? "Reviewed" : "New inquiry"}
-                                            </span>
-                                        </div>
-
-                                        <p className="mt-2 text-xs text-slate-500">
-                                            Received {formatDate(item.created_at)}
-                                        </p>
-                                    </div>
-
+                                <div className="flex flex-wrap items-center gap-3 justify-between">
                                     <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
                                         <input
                                             type="checkbox"
                                             checked={!!item.is_reviewed}
-                                            disabled={!!saving[item.id]}
+                                            disabled={!!saving[item.id] || !!deleting[item.id]}
                                             onChange={(event) =>
                                                 updateInquiry(item.id, {
                                                     is_reviewed: event.target.checked,
@@ -311,6 +335,20 @@ export default function InquiriesPage() {
                                         />
                                         Mark as reviewed
                                     </label>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => deleteInquiry(item.id)}
+                                        disabled={!!deleting[item.id] || !!saving[item.id]}
+                                        className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-3 py-2 text-sm font-medium text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        {deleting[item.id] ? (
+                                            <Loader2 size={16} className="animate-spin" />
+                                        ) : (
+                                            <Trash2 size={16} />
+                                        )}
+                                        {deleting[item.id] ? "Deleting..." : "Delete"}
+                                    </button>
                                 </div>
 
                                 {/* CONTACT DETAILS */}

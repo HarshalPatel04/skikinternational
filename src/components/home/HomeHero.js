@@ -61,8 +61,8 @@ export default function HomeHero() {
             </video>
 
             {/* Dark overlay */}
-            <div className="absolute inset-0 bg-[#07182F]/65" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#07182F]/40 via-[#07182F]/35 to-[#07182F]/75" />
+            {/* <div className="absolute inset-0 bg-[#07182F]/46" /> */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#07182F]/40 via-[#07182F]/35 to-[#07182F]/74" />
 
 
             {/* Animated typography */}

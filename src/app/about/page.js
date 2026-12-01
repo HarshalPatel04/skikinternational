@@ -431,7 +431,7 @@ export default function AboutPage() {
                         ].map((person) => (
                             <div
                                 key={person.name}
-                                className="group overflow-hidden w-lg mx-auto rounded-2xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                className="group overflow-hidden sm:w-auto md:w-lg mx-auto rounded-2xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                             >
 
                                 {/* IMAGE */}

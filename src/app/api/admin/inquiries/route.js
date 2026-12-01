@@ -235,3 +235,71 @@ export async function PATCH(request) {
         );
     }
 }
+
+
+export async function DELETE(request) {
+    try {
+        // Verify admin access
+        const { authorized } = await verifyAdmin();
+
+        if (!authorized) {
+            return NextResponse.json(
+                { error: "Unauthorized access." },
+                { status: 401 }
+            );
+        }
+
+        const body = await request.json();
+        const { id } = body;
+
+        // Validate inquiry UUID
+        const uuidPattern =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+        if (!uuidPattern.test(id || "")) {
+            return NextResponse.json(
+                { error: "Invalid inquiry ID." },
+                { status: 400 }
+            );
+        }
+
+        const serviceClient = getServiceClient();
+
+        const { data, error } = await serviceClient
+            .from("inquiries")
+            .delete()
+            .eq("id", id)
+            .select("id")
+            .maybeSingle();
+
+        if (error) {
+            console.error("Inquiry delete error:", error);
+
+            return NextResponse.json(
+                { error: "Unable to delete inquiry." },
+                { status: 500 }
+            );
+        }
+
+        if (!data) {
+            return NextResponse.json(
+                { error: "Inquiry not found or already deleted." },
+                { status: 404 }
+            );
+        }
+
+        return NextResponse.json({
+            success: true,
+            message: "Inquiry deleted successfully.",
+            id: data.id,
+        });
+
+    } catch (error) {
+        console.error("DELETE inquiry error:", error);
+
+        return NextResponse.json(
+            { error: "Something went wrong." },
+            { status: 500 }
+        );
+    }
+}

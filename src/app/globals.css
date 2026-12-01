@@ -808,11 +808,11 @@ body.page-transitioning #site-content {
 .footer-world-image {
     display: block;
     flex: 0 0 auto;
-    width: 100vw;
+    width: 80vw;
     height: 100%;
     object-fit: cover;
     object-position: center bottom;
-    opacity: 0.76;
+    /* opacity: 0.76; */
 
     /* Move image upward without moving its container */
     transform: translateY(35px);
@@ -1298,6 +1298,8 @@ body.page-transitioning #site-content {
 }
 
 .skik-instagram {
+    width: 50px;
+    height: 50px;
     animation:
         instagramLaunch 0.85s cubic-bezier(.18, .89, .32, 1.35) 1.15s forwards,
         socialGather 0.55s ease-in-out 2.5s forwards;

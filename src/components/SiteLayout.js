@@ -24,7 +24,7 @@ export default function SiteLayout({ children }) {
             <Footer />
 
             {/* FLOATING SKIK SOCIAL LAUNCHER */}
-            <div className="skik-social-launcher">
+            <div className="skik-social-launcher animate-bounce">
 
                 {/* SKIK LOGO */}
                 <div className="skik-logo-launch">
@@ -39,7 +39,7 @@ export default function SiteLayout({ children }) {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Chat with SKIK International on WhatsApp"
-                    className="skik-social-icon skik-whatsapp"
+                    className="skik-social-icon skik-whatsapp animate-bounce"
                 >
                     <img src="/whatsapp.png" alt="WhatsApp" />
                 </a>
@@ -50,7 +50,7 @@ export default function SiteLayout({ children }) {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Follow SKIK International on Instagram"
-                    className="skik-social-icon skik-instagram"
+                    className="skik-social-icon skik-instagram animate-bounce"
                 >
                     <img src="/instagram-logo.png" alt="Instagram" />
                 </a>

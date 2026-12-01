@@ -12,68 +12,88 @@ export default function DestinationReveal({ children }) {
     const textRef = useRef(null);
     const contentRef = useRef(null);
 
+
     useLayoutEffect(() => {
         const wrapper = wrapperRef.current;
+        const overlay = overlayRef.current;
         const text = textRef.current;
+        const content = contentRef.current;
 
-        if (!wrapper || !text) return;
+        if (!wrapper || !overlay || !text || !content) return;
 
         const ctx = gsap.context(() => {
             const length = text.getComputedTextLength();
 
-            gsap.set(text, {
-                strokeDasharray: length,
-                strokeDashoffset: length,
-            });
+            const resetAnimation = () => {
+                gsap.set(overlay, {
+                    display: "flex",
+                    opacity: 1,
+                });
 
-            gsap.set(contentRef.current, {
-                opacity: 0,
-                y: 35,
-            });
+                gsap.set(text, {
+                    strokeDasharray: length,
+                    strokeDashoffset: length,
+                });
+
+                gsap.set(content, {
+                    opacity: 0,
+                    y: 35,
+                });
+            };
 
             const animation = gsap.timeline({
                 paused: true,
                 onComplete: () => {
-                    // Allow normal scrolling after the reveal.
-                    gsap.set(overlayRef.current, {
+                    gsap.set(overlay, {
                         display: "none",
                     });
                 },
             });
 
-            // 1. Draw SKIK automatically
             animation.to(text, {
                 strokeDashoffset: 0,
                 duration: 3.6,
                 ease: "power2.inOut",
             });
 
-            // 2. Hold the completed logo
             animation.to({}, {
                 duration: 0.4,
             });
 
-            // 3. Fade out the black intro
-            animation.to(overlayRef.current, {
+            animation.to(overlay, {
                 opacity: 0,
                 duration: 0.7,
                 ease: "power2.inOut",
             });
 
-            // 4. Reveal destination section
-            animation.to(contentRef.current, {
+            animation.to(content, {
                 opacity: 1,
                 y: 0,
                 duration: 1.2,
                 ease: "power2.out",
             }, "<0.3");
 
-            // Trigger once when user reaches section
+            const playAnimation = () => {
+                resetAnimation();
+                animation.restart();
+            };
+
             ScrollTrigger.create({
                 trigger: wrapper,
                 start: "top 75%",
-                once: true,
-                onEnter: () => animation.play(),
+                end: "bottom 25%",
+
+                onEnter: playAnimation,
+                onEnterBack: playAnimation,
+
+                onLeave: () => {
+                    animation.pause();
+                },
+
+                onLeaveBack: () => {
+                    animation.pause(0);
+                    resetAnimation();
+                },
             });
 
         }, wrapper);
