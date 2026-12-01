@@ -9,7 +9,7 @@ export default function SiteLayout({ children }) {
     const pathname = usePathname();
     const isAdminPage = pathname.startsWith("/admin");
     const WHATSAPP = "https://wa.me/918000576969";
-    const INSTAGRAM = "https://www.instagram.com/skikinternational";
+    const INSTAGRAM = "https://www.instagram.com/skik_international";
 
     // Keep admin pages separate from the public website layout.
     if (isAdminPage) {
