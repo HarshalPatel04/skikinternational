@@ -618,10 +618,10 @@ export default function UniversityCarousel() {
                                                 hoveredIndex === null
                                                     ? isCenter
                                                         ? "brightness(1)"
-                                                        : "brightness(.94)"
+                                                        : "brightness(.64)"
                                                     : isHovered
                                                         ? "brightness(1.64)"
-                                                        : "brightness(.94)",
+                                                        : "brightness(.64)",
 
                                             transition: "filter 500ms ease",
 
@@ -654,7 +654,7 @@ export default function UniversityCarousel() {
                                         <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-2 text-center sm:px-5">
 
                                             {logoUrl && (
-                                                <div className="mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-lg sm:h-14 sm:w-14">
+                                                <div className="mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 border-4 border-green-500 shadow-lg sm:h-14 sm:w-14">
                                                     <img
                                                         src={logoUrl}
                                                         alt={`${university.name} logo`}
