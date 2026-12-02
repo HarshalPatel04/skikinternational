@@ -618,10 +618,10 @@ export default function UniversityCarousel() {
                                                 hoveredIndex === null
                                                     ? isCenter
                                                         ? "brightness(1)"
-                                                        : "brightness(.58)"
+                                                        : "brightness(.94)"
                                                     : isHovered
-                                                        ? "brightness(1.15)"
-                                                        : "brightness(.45)",
+                                                        ? "brightness(1.64)"
+                                                        : "brightness(.94)",
 
                                             transition: "filter 500ms ease",
 
@@ -642,7 +642,7 @@ export default function UniversityCarousel() {
                                                     src={logoUrl}
                                                     alt=""
                                                     aria-hidden="true"
-                                                    className="h-[75%] w-[75%] object-contain opacity-[0.12]"
+                                                    className="h-[75%] w-[75%] object-contain opacity-[1]"
                                                 />
                                             </div>
                                         )}
