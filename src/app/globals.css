@@ -788,7 +788,7 @@ body.page-transitioning #site-content {
 .footer-travel-scene {
     position: relative;
     width: 100%;
-    height: 340px;
+    height: 460px;
     overflow: hidden;
     background: transparent;
     isolation: isolate;
@@ -808,7 +808,7 @@ body.page-transitioning #site-content {
 .footer-world-image {
     display: block;
     flex: 0 0 auto;
-    width: 80vw;
+    width: 120vw;
     height: 100%;
     object-fit: cover;
     object-position: center bottom;
@@ -1235,8 +1235,8 @@ body.page-transitioning #site-content {
 /* MAIN LAUNCHER */
 .skik-social-launcher {
     position: fixed;
-    right: 28px;
-    bottom: 28px;
+    right: 10px;
+    bottom: 10px;
     width: 150px;
     height: 65px;
     z-index: 100;
@@ -1428,3 +1428,22 @@ body.page-transitioning #site-content {
     --launch-y: -53px;
     --final-x: -7px;
 }
+
+
+.university-chain {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+}
+
+.university-chain-card {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    border: none;
+    transform: none !important;
+    backface-visibility: hidden;
+}
+

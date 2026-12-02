@@ -437,6 +437,39 @@ const cardThemes = [
     "from-[#132a45] via-[#305b72] to-[#0b2038]",
 ];
 
+function getChainClipPath(index, total = 5) {
+    const points = 20;
+
+    const topY = (x) =>
+        8 + 10 * (1 - Math.pow(2 * x - 1, 2));
+
+    const bottomY = (x) => 100 - topY(x);
+
+    const coordinates = [];
+
+    // Shared curved top edge
+    for (let i = 0; i <= points; i++) {
+        const localX = i / points;
+        const globalX = (index + localX) / total;
+
+        coordinates.push(
+            `${(localX * 100).toFixed(3)}% ${topY(globalX).toFixed(3)}%`
+        );
+    }
+
+    // Shared curved bottom edge, in reverse
+    for (let i = points; i >= 0; i--) {
+        const localX = i / points;
+        const globalX = (index + localX) / total;
+
+        coordinates.push(
+            `${(localX * 100).toFixed(3)}% ${bottomY(globalX).toFixed(3)}%`
+        );
+    }
+
+    return `polygon(${coordinates.join(", ")})`;
+}
+
 export default function UniversityCarousel() {
     const [countryIndex, setCountryIndex] = useState(0);
     const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -524,19 +557,9 @@ export default function UniversityCarousel() {
                             key={countryIndex}
                             className="university-chain relative mx-auto h-full w-full"
                         >
-                            {currentGroup.universities.map((university, index) => {
-                                const offset = index - 2;
-                                const distance = Math.abs(offset);
-                                const isCenter = offset === 0;
+                            {currentGroup.universities.slice(0, 5).map((university, index) => {
+                                const isCenter = index === 2;
                                 const isHovered = hoveredIndex === index;
-
-                                const heights = [
-                                    94, 84, 76, 84, 94
-                                ];
-
-                                const topPositions = [
-                                    3, 9, 14, 9, 3
-                                ];
 
                                 const domain = universityDomains[university.name];
 
@@ -551,26 +574,12 @@ export default function UniversityCarousel() {
                                         data-center={isCenter ? "true" : "false"}
                                         onMouseEnter={() => setHoveredIndex(index)}
                                         onMouseLeave={() => setHoveredIndex(null)}
-                                        className={`university-chain-card absolute flex flex-col overflow-hidden border border-white/10 ${isCenter ? "z-20" : "z-10"
+                                        className={`university-chain-card absolute inset-y-0 flex flex-col overflow-hidden ${isCenter ? "z-20" : "z-10"
                                             }`}
                                         style={{
-                                            left: `${index * 19}%`,
+                                            left: `${index * 20}%`,
                                             width: "20%",
-                                            height: `${heights[index]}%`,
-                                            top: `${topPositions[index]}%`,
-
-                                            clipPath: `polygon(
-                                0 0,
-                                100% 0,
-                                100% 100%,
-                                0 100%
-                            )`,
-
-                                            transform: `
-                                perspective(1000px)
-                                rotateY(${offset * -8}deg)
-                                scale(${isHovered ? 1.035 : 1})
-                            `,
+                                            clipPath: getChainClipPath(index),
 
                                             background: isCenter
                                                 ? "#174c79"
@@ -585,32 +594,29 @@ export default function UniversityCarousel() {
                                                         ? "brightness(1.15)"
                                                         : "brightness(.45)",
 
-                                            transition:
-                                                "all 650ms cubic-bezier(.22,.75,.25,1)",
-
-                                            transformOrigin: "center center",
+                                            transition: "filter 500ms ease",
                                         }}
                                     >
-                                        {/* UNIVERSITY LOGO BACKGROUND */}
+                                        {/* UNIVERSITY BACKGROUND LOGO */}
                                         {logoUrl && (
-                                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+                                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                                                 <img
                                                     src={logoUrl}
                                                     alt=""
                                                     aria-hidden="true"
-                                                    className="h-[75%] w-[75%] object-contain opacity-[0.46]"
+                                                    className="h-[75%] w-[75%] object-contain opacity-[0.12]"
                                                 />
                                             </div>
                                         )}
 
                                         {/* DARK OVERLAY */}
-                                        <div className="absolute inset-0 bg-gradient-to-b from-[#102b43]/65 via-[#102b43]/0 to-[#061522]" />
+                                        <div className="absolute inset-0 bg-gradient-to-b from-[#102b43]/65 via-transparent to-[#061522]/90" />
 
                                         {/* UNIVERSITY CONTENT */}
-                                        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-3 text-center sm:px-5">
+                                        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-2 text-center sm:px-5">
 
                                             {logoUrl && (
-                                                <div className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-lg sm:h-14 sm:w-14">
+                                                <div className="mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-lg sm:h-14 sm:w-14">
                                                     <img
                                                         src={logoUrl}
                                                         alt={`${university.name} logo`}
@@ -619,21 +625,18 @@ export default function UniversityCarousel() {
                                                 </div>
                                             )}
 
-                                            <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-[#86C33C] sm:text-[9px]">
+                                            <p className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#86C33C] sm:text-[9px]">
                                                 UNIVERSITY
                                             </p>
 
-                                            <h3 className="mt-2 max-w-full break-words font-heading text-sm font-bold leading-snug text-white sm:text-lg">
+                                            <h3 className="mt-2 max-w-full break-words font-heading text-xs font-bold leading-snug text-white sm:text-lg">
                                                 {university.name}
                                             </h3>
 
-                                            <p className="mt-2 text-[9px] text-white/65 sm:text-xs">
+                                            <p className="mt-2 text-[8px] text-white/65 sm:text-xs">
                                                 {university.city}
                                             </p>
                                         </div>
-
-                                        {/* GREEN BOTTOM ACCENT */}
-                                        <div className="absolute bottom-0 left-0 z-20 h-1 w-full bg-[#86C33C]" />
                                     </article>
                                 );
                             })}

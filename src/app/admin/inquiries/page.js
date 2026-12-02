@@ -318,37 +318,72 @@ export default function InquiriesPage() {
                                     : "border-slate-200 bg-white"
                                     }`}
                             >
+
                                 {/* CARD HEADER */}
+                                <div className="flex flex-col gap-4 border-b border-slate-200/70 pb-5 sm:flex-row sm:items-start sm:justify-between">
 
-                                <div className="flex flex-wrap items-center gap-3 justify-between">
-                                    <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
-                                        <input
-                                            type="checkbox"
-                                            checked={!!item.is_reviewed}
-                                            disabled={!!saving[item.id] || !!deleting[item.id]}
-                                            onChange={(event) =>
-                                                updateInquiry(item.id, {
-                                                    is_reviewed: event.target.checked,
+                                    {/* NAME + RECEIVED DATE */}
+                                    <div>
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            <h3 className="text-lg font-bold text-[#101d36]">
+                                                {item.full_name || "Unknown"}
+                                            </h3>
+
+                                            {item.is_reviewed && (
+                                                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                                                    Reviewed
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <p className="mt-1.5 text-xs text-slate-400">
+                                            Received{" "}
+                                            {item.created_at
+                                                ? new Date(item.created_at).toLocaleString("en-IN", {
+                                                    day: "2-digit",
+                                                    month: "short",
+                                                    year: "numeric",
+                                                    hour: "2-digit",
+                                                    minute: "2-digit",
+                                                    hour12: true,
                                                 })
-                                            }
-                                            className="h-4 w-4 accent-[#86C33C]"
-                                        />
-                                        Mark as reviewed
-                                    </label>
+                                                : "Date unavailable"}
+                                        </p>
+                                    </div>
 
-                                    <button
-                                        type="button"
-                                        onClick={() => deleteInquiry(item.id)}
-                                        disabled={!!deleting[item.id] || !!saving[item.id]}
-                                        className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-3 py-2 text-sm font-medium text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                                    >
-                                        {deleting[item.id] ? (
-                                            <Loader2 size={16} className="animate-spin" />
-                                        ) : (
-                                            <Trash2 size={16} />
-                                        )}
-                                        {deleting[item.id] ? "Deleting..." : "Delete"}
-                                    </button>
+                                    {/* REVIEW + DELETE ACTIONS */}
+                                    <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+
+                                        <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
+                                            <input
+                                                type="checkbox"
+                                                checked={!!item.is_reviewed}
+                                                disabled={!!saving[item.id] || !!deleting[item.id]}
+                                                onChange={(event) =>
+                                                    updateInquiry(item.id, {
+                                                        is_reviewed: event.target.checked,
+                                                    })
+                                                }
+                                                className="h-4 w-4 accent-[#86C33C]"
+                                            />
+                                            Mark as reviewed
+                                        </label>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => deleteInquiry(item.id)}
+                                            disabled={!!deleting[item.id] || !!saving[item.id]}
+                                            className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-3 py-2 text-sm font-medium text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                            {deleting[item.id] ? (
+                                                <Loader2 size={16} className="animate-spin" />
+                                            ) : (
+                                                <Trash2 size={16} />
+                                            )}
+                                            {deleting[item.id] ? "Deleting..." : "Delete"}
+                                        </button>
+
+                                    </div>
                                 </div>
 
                                 {/* CONTACT DETAILS */}
