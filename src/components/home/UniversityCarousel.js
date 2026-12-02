@@ -523,6 +523,43 @@ export default function UniversityCarousel() {
         return () => observer.disconnect();
     }, [hasEntered]);
 
+    function getUniversitySlug(name) {
+        return name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+    }
+
+    function UniversityLogo({ university, domain, className = "", alt = "" }) {
+        const localLogo = `/university/${getUniversitySlug(university.name)}.png`;
+
+        const favicon = domain
+            ? `https://www.google.com/s2/favicons?domain=${domain}&sz=256`
+            : null;
+
+        const [logoSrc, setLogoSrc] = useState(localLogo);
+        const [failed, setFailed] = useState(false);
+
+        return (
+            <>
+                {!failed && (
+                    <img
+                        src={logoSrc}
+                        alt={alt}
+                        className={className}
+                        onError={() => {
+                            if (logoSrc !== favicon && favicon) {
+                                setLogoSrc(favicon);
+                            } else {
+                                setFailed(true);
+                            }
+                        }}
+                    />
+                )}
+            </>
+        );
+    }
+
     return (
         <section
             ref={sectionRef}
@@ -592,10 +629,6 @@ export default function UniversityCarousel() {
 
                                 const domain = universityDomains[university.name];
 
-                                const logoUrl = domain
-                                    ? `https://www.google.com/s2/favicons?domain=${domain}&sz=256`
-                                    : null;
-
                                 return (
                                     <article
                                         key={university.name}
@@ -636,16 +669,14 @@ export default function UniversityCarousel() {
                                         }}
                                     >
                                         {/* UNIVERSITY BACKGROUND LOGO */}
-                                        {logoUrl && (
-                                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                                                <img
-                                                    src={logoUrl}
-                                                    alt=""
-                                                    aria-hidden="true"
-                                                    className="h-[75%] w-[75%] object-contain opacity-[1]"
-                                                />
-                                            </div>
-                                        )}
+                                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                            <UniversityLogo
+                                                university={university}
+                                                domain={domain}
+                                                alt=""
+                                                className="h-[75%] w-[75%] object-contain opacity-[0.12]"
+                                            />
+                                        </div>
 
                                         {/* DARK OVERLAY */}
                                         <div className="absolute inset-0 bg-gradient-to-b from-[#102b43]/65 via-transparent to-[#061522]/90" />
@@ -653,15 +684,15 @@ export default function UniversityCarousel() {
                                         {/* UNIVERSITY CONTENT */}
                                         <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-2 text-center sm:px-5">
 
-                                            {logoUrl && (
-                                                <div className="mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-2 border-4 border-green-500 shadow-lg sm:h-14 sm:w-14">
-                                                    <img
-                                                        src={logoUrl}
-                                                        alt={`${university.name} logo`}
-                                                        className="h-full w-full object-contain"
-                                                    />
-                                                </div>
-                                            )}
+                                            {/* UNIVERSITY LOGO */}
+                                            <div className="mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-4 border-green-500 bg-white p-2 shadow-lg sm:h-14 sm:w-14">
+                                                <UniversityLogo
+                                                    university={university}
+                                                    domain={domain}
+                                                    alt={`${university.name} logo`}
+                                                    className="h-full w-full object-contain"
+                                                />
+                                            </div>
 
                                             <p className="text-[7px] font-bold uppercase tracking-[0.18em] text-[#86C33C] sm:text-[9px]">
                                                 UNIVERSITY
