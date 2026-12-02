@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
 
 const universityGroups = [
@@ -438,16 +438,17 @@ const cardThemes = [
 ];
 
 function getChainClipPath(index, total = 5) {
-    const points = 20;
+    const points = 60;
 
+    // Strong, continuous curve across the entire chain.
     const topY = (x) =>
-        8 + 10 * (1 - Math.pow(2 * x - 1, 2));
+        19 * (1 - Math.pow(2 * x - 1, 2));
 
     const bottomY = (x) => 100 - topY(x);
 
     const coordinates = [];
 
-    // Shared curved top edge
+    // Shared top curve
     for (let i = 0; i <= points; i++) {
         const localX = i / points;
         const globalX = (index + localX) / total;
@@ -457,7 +458,7 @@ function getChainClipPath(index, total = 5) {
         );
     }
 
-    // Shared curved bottom edge, in reverse
+    // Shared bottom curve
     for (let i = points; i >= 0; i--) {
         const localX = i / points;
         const globalX = (index + localX) / total;
@@ -497,8 +498,36 @@ export default function UniversityCarousel() {
         return () => clearInterval(interval);
     }, []);
 
+    const sectionRef = useRef(null);
+    const [hasEntered, setHasEntered] = useState(false);
+
+    useEffect(() => {
+        const section = sectionRef.current;
+
+        if (!section || hasEntered) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setHasEntered(true);
+                    observer.disconnect();
+                }
+            },
+            {
+                threshold: 0.046,
+            }
+        );
+
+        observer.observe(section);
+
+        return () => observer.disconnect();
+    }, [hasEntered]);
+
     return (
-        <section className="relative overflow-hidden bg-[#050b14] py-20 sm:py-28">
+        <section
+            ref={sectionRef}
+            className="relative overflow-hidden bg-[#050b14] py-20 sm:py-28"
+        >
 
             {/* Background decoration */}
             <div className="pointer-events-none absolute inset-0">
@@ -549,9 +578,9 @@ export default function UniversityCarousel() {
 
 
                 {/* CONNECTED UNIVERSITY CAROUSEL */}
-                <div className="relative mx-auto mt-12 w-full max-w-[1600px]">
+                <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2">
 
-                    <div className="relative h-[350px] overflow-hidden sm:h-[510px]">
+                    <div className="relative h-[390px] w-full overflow-hidden sm:h-[510px]">
 
                         <div
                             key={countryIndex}
@@ -595,6 +624,15 @@ export default function UniversityCarousel() {
                                                         : "brightness(.45)",
 
                                             transition: "filter 500ms ease",
+
+                                            // Entrance animation: rightmost card enters first
+                                            animation: hasEntered
+                                                ? "universityCardEnter 1200ms cubic-bezier(0.22, 1, 0.36, 1) both"
+                                                : "none",
+
+                                            animationDelay: hasEntered
+                                                ? `${(4 - index) * 120}ms`
+                                                : "0ms",
                                         }}
                                     >
                                         {/* UNIVERSITY BACKGROUND LOGO */}
@@ -713,13 +751,25 @@ export default function UniversityCarousel() {
                 @keyframes universityFade {
                     from {
                         opacity: 0;
-                        transform: translateY(8px);
+                        transform: translateY(6px);
                     }
                     to {
                         opacity: 1;
                         transform: translateY(0);
                     }
                 }
+
+               @keyframes universityCardEnter {
+    from {
+        opacity: 0;
+        transform: translateX(110vw);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
             `}</style>
         </section>
     );
