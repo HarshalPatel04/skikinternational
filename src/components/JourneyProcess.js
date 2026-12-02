@@ -129,8 +129,8 @@ export default function JourneyProcess() {
                     const radians = (angle * Math.PI) / 180;
 
                     const newSparkles = Array.from({ length: 1 }, (_, i) => {
-                        const spread = 2 + Math.random() - 0.5 * 1;
-                        const side = (Math.random() - 0.5) * 4;
+                        const spread = 2 + Math.random() - 0.5 * 4;
+                        const side = (Math.random() - 0.5) * 10;
 
                         return {
                             id: ++sparkleId.current,
@@ -144,12 +144,12 @@ export default function JourneyProcess() {
                                 Math.cos(radians) * side,
                             size: Math.random() * 3 + 1.5,
                             delay: Math.random() * 0.15,
-                            duration: 0.8 + Math.random() * 1,
+                            duration: 0.1 + Math.random() * 1,
                         };
                     });
 
                     setSparkles((previous) => [
-                        ...previous.slice(-180),
+                        ...previous.slice(-30),
                         ...newSparkles,
                     ]);
                 }
