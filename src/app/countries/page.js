@@ -91,6 +91,22 @@ const destinations = [
         position: "center",
     },
     {
+        name: "New Zealand",
+        slug: "nz",
+        description: "Quality education and beautiful surroundings",
+        image:
+            "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=900&q=85",
+        position: "center",
+    },
+    {
+        name: "Europe",
+        slug: "europe",
+        description: "Explore diverse study destinations",
+        image:
+            "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85",
+        position: "center",
+    },
+    {
         name: "Dubai",
         slug: "dubai",
         description:
@@ -345,17 +361,12 @@ export default function CountriesPage() {
                         </a>
                     </div>
 
-                    <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
+                    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {destinations.map((country, index) => (
                             <Link
                                 key={country.slug}
                                 href={`/countries/${country.slug}`}
-                                className={`group overflow-hidden rounded-2xl border border-border bg-blue-50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 sm:col-span-1 lg:col-span-2 ${index === 3
-                                        ? "lg:col-start-2"
-                                        : index === 4
-                                            ? "lg:col-start-4"
-                                            : ""
-                                    }`}
+                                className="group overflow-hidden rounded-xl border border-border bg-green-50 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                             >
                                 <div className="relative h-64 overflow-hidden bg-surface">
                                     <img
