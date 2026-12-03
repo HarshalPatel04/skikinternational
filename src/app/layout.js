@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SiteLayout from "@/components/SiteLayout";
 
@@ -15,6 +16,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="overflow-x-hidden">
         <SiteLayout>{children}</SiteLayout>
+        <Analytics />
       </body>
     </html>
   );
